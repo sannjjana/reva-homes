@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css"><script src="assets/projects.js"></script>
+<title>Project · Reva Homes (wireframe)</title></head>
+<body data-page="collection">
+<main id="proj"></main>
+<script src="assets/site.js"></script>
+<script>
+  var id=(location.search.match(/id=([a-z]+)/)||[])[1]||"parijat";
+  var p=REVA_PROJECTS.filter(function(x){return x.id===id})[0]||REVA_PROJECTS[0];
+  document.title=p.type+" "+p.name+" · Reva Homes (wireframe)";
+  var others=REVA_PROJECTS.filter(function(x){return x.id!==p.id}).slice(0,3);
+  document.getElementById("proj").innerHTML =
+  '<section style="padding-bottom:32px"><div class="wrap">'+
+    '<p style="font-size:13px;color:var(--mid);margin-bottom:24px"><a href="collection.html">Reva Collection</a> / '+p.name+'</p>'+
+    '<span class="tag">'+REVA_LABEL[p.status]+'</span>'+
+    '<span class="eyebrow">'+p.type+' · '+p.location+'</span><h1>'+p.name+'</h1>'+
+    '<p class="lead" style="margin-top:12px">'+p.tagline+'</p>'+
+  '</div></section>'+
+  '<section style="padding:0"><div class="wrap"><div class="ph r-21x9"><span>Hero image or walkthrough film</span></div>'+
+    '<div class="grid g3" style="margin-top:16px"><div class="ph r-3x2"><span>Interior</span></div><div class="ph r-3x2"><span>Detail · material</span></div><div class="ph r-3x2"><span>Garden / view</span></div></div>'+
+    '<p class="ux-note">Today\'s gallery is an embedded Canva slideshow. Here each home gets its own page and link, so it can be shared on WhatsApp and found on Google.</p>'+
+  '</div></section>'+
+  '<section><div class="wrap split" style="align-items:start">'+
+    '<div><span class="eyebrow">The home</span><h2>A story about this home and its land.</h2>'+
+      '<p style="margin-top:20px;color:var(--mid)">Placeholder: two or three short paragraphs on the idea behind the design, how it sits on the site, the light, the materials, and who it is for. Written in Reva\'s warm voice, not as a spec sheet.</p>'+
+      '<div class="grid g2" style="margin-top:32px"><div class="pillar"><h3>Spaces</h3><p>Placeholder: living, dining, lounge, gym or spa, pool.</p></div><div class="pillar"><h3>Materials</h3><p>Placeholder: stone, timber, lime plaster, local craft.</p></div></div>'+
+    '</div>'+
+    '<div style="background:var(--paper);border:1px solid var(--line);padding:28px;position:sticky;top:96px">'+
+      '<table class="spec"><tr><th>Status</th><td>'+REVA_LABEL[p.status]+'</td></tr><tr><th>Type</th><td>'+p.type+'</td></tr>'+
+      '<tr><th>Land area</th><td>'+p.land+'</td></tr><tr><th>Configuration</th><td>'+p.config+'</td></tr><tr><th>Homes</th><td>'+p.units+'</td></tr>'+
+      '<tr><th>Possession</th><td>'+p.possession+'</td></tr><tr><th>RERA</th><td>'+p.rera+' <div class="ph r-1x1" style="width:72px;min-height:72px;margin-top:8px"><span style="font-size:9px">QR</span></div></td></tr></table>'+
+      '<div class="btn-row" style="flex-direction:column"><a class="btn" href="contact.html?home='+p.id+'#visit">Book a private preview</a><a class="btn ghost" href="'+REVA_WHATSAPP+'">Ask on WhatsApp</a><a class="btn ghost" href="#">Download brochure (PDF)</a></div>'+
+      '<p class="ux-note">The key facts and the actions stay in view while buyers read. RERA number and QR are shown here, since Gujarat rules likely require them for ongoing projects (to confirm).</p>'+
+    '</div>'+
+  '</div></section>'+
+  '<section style="background:var(--paper)"><div class="wrap"><span class="eyebrow">Plans</span><h2 style="margin-bottom:32px">Floor plans</h2>'+
+    '<div class="grid g2"><div class="ph r-4x5"><span>Ground floor plan</span></div><div class="ph r-4x5"><span>First floor plan</span></div></div></div></section>'+
+  '<section><div class="wrap split"><div class="ph r-16x9"><span>Map · location and nearby landmarks</span></div>'+
+    '<div><span class="eyebrow">Location</span><h2>Where it is</h2><p style="color:var(--mid);margin-top:16px">Placeholder: neighbourhood, drive times to schools, airport and city centre.</p></div></div></section>'+
+  '<section style="padding-top:0"><div class="wrap"><div class="section-head"><h2>More from the collection</h2><a class="link-arrow" href="collection.html">View all →</a></div>'+
+    '<div class="grid g3">'+others.map(revaCard).join("")+'</div></div></section>';
+</script>
+</body></html>

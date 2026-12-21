@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css"><script src="assets/projects.js"></script>
+<title>The Reva Collection · Reva Homes (wireframe)</title></head>
+<body data-page="collection">
+<main>
+  <section style="padding-bottom:40px"><div class="wrap">
+    <span class="eyebrow">The Reva Collection</span>
+    <h1>Every home, one of one.</h1>
+    <p class="lead" style="margin-top:16px">Villas, estates and city apartments across Ahmedabad. Filter by what you're looking for, or ask us about homes not yet listed.</p>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="filters" role="group" aria-label="Filter homes">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="villa">Villas</button>
+      <button class="chip" data-f="estate">Estates</button>
+      <button class="chip" data-f="apartment">Apartments</button>
+      <span style="width:1px;background:var(--line);margin:0 6px"></span>
+      <button class="chip" data-s="upcoming">Upcoming</button>
+      <button class="chip" data-s="ongoing">Under construction</button>
+      <button class="chip" data-s="sold">Sold out</button>
+    </div>
+    <p class="ux-note">Two simple filters: type and status. With 5 homes this could be a plain list, but filters let the collection grow without a redesign. Sold homes stay visible as proof of delivery.</p>
+    <div class="grid g3" id="grid"></div>
+    <p id="empty" style="display:none;color:var(--mid);padding:40px 0">No homes match yet. <a href="contact.html">Ask us about upcoming launches →</a></p>
+  </div></section>
+  <section style="background:var(--paper)"><div class="wrap split">
+    <div><span class="eyebrow">Off-market</span><h2>Some homes are shared privately first.</h2></div>
+    <div><p class="lead">Join the preview list and we'll tell you about new Reva homes before they're announced.</p>
+    <form class="btn-row" onsubmit="event.preventDefault();this.innerHTML='<p>Thank you. (Wireframe: no data is sent.)</p>'"><input type="email" placeholder="Your email" aria-label="Email" style="flex:1;min-width:200px" required><button class="btn">Join the list</button></form>
+    <p class="ux-note">Captures buyers who aren't ready to call yet. Isprava and Kasu don't offer this, so it's a gap Reva can own.</p></div>
+  </div></section>
+</main>
+<script src="assets/site.js"></script>
+<script>
+  var grid=document.getElementById("grid"), empty=document.getElementById("empty"), type="all", status=null;
+  function render(){
+    var list=REVA_PROJECTS.filter(function(p){return (type==="all"||p.type.toLowerCase()===type)&&(!status||p.status===status)});
+    grid.innerHTML=list.map(revaCard).join(""); empty.style.display=list.length?"none":"block";
+  }
+  document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){
+    if(c.dataset.f){type=c.dataset.f;document.querySelectorAll("[data-f]").forEach(function(x){x.setAttribute("aria-pressed",x===c)})}
+    else{status=status===c.dataset.s?null:c.dataset.s;document.querySelectorAll("[data-s]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.s===status)})}
+    render();
+  })});
+  render();
+</script>
+</body></html>
