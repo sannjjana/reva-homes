@@ -17,7 +17,7 @@
   }).join("");
 
   var header =
-    '<div class="wf-bar"><span>Wireframe v0.2 · layout and content only, no final branding</span>' +
+    '<div class="wf-bar"><span>Wireframe v0.3 · layout and content only, no final branding</span>' +
     '<button type="button" id="toggle-notes">Show UX notes</button></div>' +
     '<header class="site-header"><div class="wrap nav">' +
     '<a class="logo" href="index.html" aria-label="Reva Homes, home"><span class="logo-mark">LOGO</span><span class="logo-word">REVA HOMES</span></a>' +

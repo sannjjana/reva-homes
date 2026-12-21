@@ -16,19 +16,19 @@
       <button class="chip" data-f="villa">Villas</button>
       <button class="chip" data-f="estate">Estates</button>
       <button class="chip" data-f="apartment">Apartments</button>
-      <span style="width:1px;background:var(--line);margin:0 6px"></span>
+      <span class="sep" aria-hidden="true"></span>
       <button class="chip" data-s="upcoming">Upcoming</button>
       <button class="chip" data-s="ongoing">Under construction</button>
       <button class="chip" data-s="sold">Sold out</button>
     </div>
-    <p class="ux-note">Two simple filters: type and status. With 5 homes this could be a plain list, but filters let the collection grow without a redesign. Sold homes stay visible as proof of delivery.</p>
+    <p class="ux-note">Two simple filters: type and status. On phones they sit in one row you can swipe, with thumb-sized buttons. With 5 homes this could be a plain list, but filters let the collection grow without a redesign. Sold homes stay visible as proof of delivery.</p>
     <div class="grid g3" id="grid"></div>
     <p id="empty" style="display:none;color:var(--mid);padding:40px 0">No homes match yet. <a href="contact.html">Ask us about upcoming launches →</a></p>
   </div></section>
   <section style="background:var(--paper)"><div class="wrap split">
     <div><span class="eyebrow">Off-market</span><h2>Some homes are shared privately first.</h2></div>
     <div><p class="lead">Join the preview list and we'll tell you about new Reva homes before they're announced.</p>
-    <form class="btn-row" onsubmit="event.preventDefault();this.innerHTML='<p>Thank you. (Wireframe: no data is sent.)</p>'"><input type="email" placeholder="Your email" aria-label="Email" style="flex:1;min-width:200px" required><button class="btn">Join the list</button></form>
+    <form class="inline-form" onsubmit="event.preventDefault();this.innerHTML='<p>Thank you. (Wireframe: no data is sent.)</p>'"><input type="email" placeholder="Your email" aria-label="Email" required><button class="btn">Join the list</button></form>
     <p class="ux-note">Captures buyers who aren't ready to call yet. Isprava and Kasu don't offer this, so it's a gap Reva can own.</p></div>
   </div></section>
 </main>
