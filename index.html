@@ -7,18 +7,20 @@
 </head>
 <body data-page="home">
 <main>
-  <section class="hero">
-    <div class="ph"><span>Hero film or photo · warm, lived-in moment (morning light, a family at the table)</span></div>
-    <div class="hero-copy"><div class="wrap"><div class="inner">
-      <span class="eyebrow">Boutique homes · Ahmedabad</span>
+  <section class="hero-full" style="padding:0">
+    <span class="ph-label">Hero film · slow aerial or golden-hour footage of a Reva home</span>
+    <div class="inner">
+      <div class="big-logo">LOGO</div>
+      <div class="big-word">REVA HOMES</div>
       <h1>Homes built with warmth, one at a time.</h1>
-      <p class="lead" style="margin-top:16px">Villas, estates and apartments designed for their land, their light and the people who will live in them.</p>
-      <div class="btn-row"><a class="btn" href="collection.html">Explore the Reva Collection</a><a class="btn ghost" id="wa-hero" href="#">Chat on WhatsApp</a></div>
-      <p class="ux-note">The current site has no button in the hero. Two clear actions here: browse homes, or start a WhatsApp chat (Reva's preferred lead). The image should show a feeling (warmth, family) rather than only architecture, which is what sets Reva apart from Isprava's resort-style imagery.</p>
-    </div></div></div>
+      <p>Villas, estates and apartments in Ahmedabad, designed for their land, their light and the people who will live in them.</p>
+      <div class="btn-row"><a class="btn light" href="collection.html">Explore the Reva Collection</a><a class="btn outline-light" id="wa-hero" href="#">Chat on WhatsApp</a></div>
+      <p class="ux-note" style="text-align:left;margin:20px auto 0">Mood follows the Kasu reference: full-screen film, centred logo, very little text. Unlike Kasu, the hero has two clear actions (browse, or WhatsApp), because Reva's current hero has none.</p>
+    </div>
+    <a class="scroll-cue" href="#belief" aria-label="Scroll down">↓</a>
   </section>
 
-  <section>
+  <section id="belief" class="dark">
     <div class="wrap split">
       <div>
         <span class="eyebrow">Our belief</span>
@@ -31,7 +33,7 @@
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section>
     <div class="wrap">
       <span class="eyebrow">A home for every chapter</span>
       <h2 style="max-width:720px;margin-bottom:40px">Whoever you're building a life for.</h2>
@@ -45,18 +47,14 @@
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <div><span class="eyebrow">The Reva Collection</span><h2>Homes now taking enquiries</h2></div>
-        <a class="link-arrow" href="collection.html">View all homes →</a>
-      </div>
-      <div class="grid g3" id="featured"></div>
-      <p class="ux-note">Each card carries its own status badge, key facts and RERA number. On today's site the SOLD/UPCOMING labels sit away from their projects, so buyers can't tell what's available. Kasu does this well; we match it and add a clear status on the photo.</p>
-    </div>
+  <section style="padding-bottom:0">
+    <h2 class="section-title">The Reva Collection</h2>
+    <div id="bands"></div>
+    <div class="wrap" style="text-align:center;padding:40px 0 0"><a class="btn ghost" href="collection.html">View all homes</a>
+    <p class="ux-note" style="text-align:left;margin:16px auto">Kasu-style full-width bands make each home feel like an event. Each band carries its own status, key facts and RERA number, so the "which label belongs to which home" problem on today's site disappears.</p></div>
   </section>
 
-  <section style="background:var(--paper)">
+  <section class="dark">
     <div class="wrap">
       <span class="eyebrow">Why Reva</span>
       <h2 style="max-width:720px;margin-bottom:48px">Everything a home needs, taken care of before you arrive.</h2>
@@ -130,7 +128,12 @@
 </main>
 <script src="assets/site.js"></script>
 <script>
-  document.getElementById("featured").innerHTML = REVA_PROJECTS.filter(function(p){return p.status!=="sold"}).slice(0,3).map(revaCard).join("");
+  document.getElementById("bands").innerHTML = REVA_PROJECTS.map(function(p){
+    return '<a class="band" href="project.html?id='+p.id+'"><span class="band-ph">'+p.type+' '+p.name+' · full-bleed photo</span><span class="status '+p.status+'">'+REVA_LABEL[p.status]+'</span><div class="inner">'+
+      '<h3>'+p.type+' '+p.name+'</h3><em>'+p.tagline+'</em>'+
+      '<div class="kv"><span>'+p.location.split(",")[0]+'</span><span>'+p.config+'</span><span>'+(p.land!=="—"?p.land:p.units)+'</span><span>'+p.type+'</span><span>'+p.possession+'</span><span>'+(p.status==="sold"?"Sold":"Price on request")+'</span></div>'+
+      '<p class="rera">RERA '+p.rera+'</p><span class="btn outline-light small">Explore</span></div></a>';
+  }).join("");
   document.getElementById("wa-cta").href = REVA_WHATSAPP;
   document.getElementById("wa-hero").href = REVA_WHATSAPP;
 </script>
