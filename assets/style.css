@@ -266,3 +266,6 @@ body.show-notes .ux-note::before{content:"UX note · ";font-weight:600}
 .swipe{scroll-padding-inline:var(--pad)}
 .band{min-height:72vh;min-height:72svh}
 @media (min-width:900px){.band{min-height:76vh}}
+/* Home: header sits under the wireframe bar at first, then pins to the top once scrolled */
+body[data-page=home] .site-header{top:auto}
+body[data-page=home].scrolled .site-header{top:0}
