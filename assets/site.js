@@ -8,7 +8,9 @@
     ["journal.html", "Journal", "journal"],
     ["contact.html", "Contact", "contact"]
   ];
-  var WHATSAPP = "https://wa.me/910000000000?text=Hi%20Reva%2C%20I%27d%20like%20to%20know%20more"; // placeholder number
+  var WA_NUMBER = "910000000000"; // placeholder number, replace with Reva's WhatsApp
+  function wa(msg){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg || "Hi Reva, I'd like to know more about your homes."); }
+  var WHATSAPP = wa();
 
   var nav = links.map(function (l) {
     return '<li><a href="' + l[0] + '"' + (l[2] === page ? ' aria-current="page"' : "") + ">" + l[1] + "</a></li>";
@@ -20,7 +22,7 @@
     '<header class="site-header"><div class="wrap nav">' +
     '<a class="logo" href="index.html" aria-label="Reva Homes, home"><span class="logo-mark">LOGO</span><span class="logo-word">REVA</span></a>' +
     '<ul class="nav-links" id="nav-links">' + nav + "</ul>" +
-    '<div class="nav-cta"><a class="btn small" href="contact.html#visit">Book a private preview</a>' +
+    '<div class="nav-cta"><a class="btn small" href="' + WHATSAPP + '">WhatsApp us</a>' +
     '<button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button></div>' +
     "</div></header>";
 
@@ -30,9 +32,9 @@
     '<p style="margin-top:16px;max-width:320px">Boutique homes, made with love. Designed one at a time, for the land they sit on.</p></div>' +
     "<div><h4>Explore</h4><ul>" + links.map(function (l) { return '<li><a href="' + l[0] + '">' + l[1] + "</a></li>"; }).join("") + "</ul></div>" +
     '<div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">YouTube</a></li></ul></div>' +
-    '<div><h4>Talk to us</h4><ul><li><a href="tel:+910000000000">+91 00000 00000</a></li><li><a href="' + WHATSAPP + '">WhatsApp</a></li><li><a href="mailto:hello@revahomes.in">hello@revahomes.in</a></li><li>Studio address, Ahmedabad</li></ul></div>' +
+    '<div><h4>Talk to us</h4><ul><li><a href="tel:+910000000000">+91 00000 00000</a></li><li><a href="' + WHATSAPP + '">WhatsApp</a></li><li><a href="mailto:hello@revahomes.in">hello@revahomes.in</a></li><li>Sindhu Bhavan Road, Ahmedabad (sample)</li></ul></div>' +
     '</div><div class="foot-base"><span>© Reva Homes. All rights reserved.</span><span>RERA details for each project are listed on its page.</span></div></div></footer>' +
-    '<nav class="mobile-bar" aria-label="Quick contact"><a href="' + WHATSAPP + '">WhatsApp</a><a href="contact.html#visit">Book a preview</a></nav>';
+    '<nav class="mobile-bar" aria-label="Quick contact"><a href="contact.html#visit">Book a preview</a><a href="' + WHATSAPP + '">WhatsApp us</a></nav>';
 
   document.body.insertAdjacentHTML("afterbegin", header);
   document.body.insertAdjacentHTML("beforeend", footer);
@@ -63,9 +65,10 @@
       '<div class="ph r-4x5"><span>' + p.type + " " + p.name + " · hero photo</span></div></div>" +
       '<div class="body"><span class="type">' + p.type + " · " + p.location + "</span><h3>" + p.name + "</h3>" +
       '<p class="tagline">' + p.tagline + "</p>" +
-      '<div class="facts"><span>' + (p.config !== "TBC" ? p.config : p.units) + "</span><span>" + (p.land !== "—" ? p.land : "") + "</span><span>RERA: " + p.rera + "</span></div>" +
+      '<div class="facts"><span>' + p.config + "</span><span>" + (p.land !== "—" ? p.land : p.units) + "</span><span>" + (p.status === "sold" ? "Sold" : "Price on request") + '</span><span style="width:100%;font-size:11px">RERA ' + p.rera + "</span></div>" +
       "</div></a>";
   };
   window.REVA_LABEL = LABEL;
   window.REVA_WHATSAPP = WHATSAPP;
+  window.revaWA = wa;
 })();

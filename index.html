@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/style.css"><script src="assets/projects.js"></script>
 <title>Reva Homes · Boutique homes, made with love (wireframe)</title>
 <meta name="description" content="Reva Homes designs and builds one-of-a-kind villas, estates and apartments in Ahmedabad.">
@@ -12,8 +13,8 @@
       <span class="eyebrow">Boutique homes · Ahmedabad</span>
       <h1>Homes built with warmth, one at a time.</h1>
       <p class="lead" style="margin-top:16px">Villas, estates and apartments designed for their land, their light and the people who will live in them.</p>
-      <div class="btn-row"><a class="btn" href="collection.html">Explore the Reva Collection</a><a class="btn ghost" href="contact.html#visit">Book a private preview</a></div>
-      <p class="ux-note">The current site has no button in the hero. Two clear actions here: browse homes, or talk to someone. The image should show a feeling (warmth, family) rather than only architecture, which is what sets Reva apart from Isprava's resort-style imagery.</p>
+      <div class="btn-row"><a class="btn" href="collection.html">Explore the Reva Collection</a><a class="btn ghost" id="wa-hero" href="#">Chat on WhatsApp</a></div>
+      <p class="ux-note">The current site has no button in the hero. Two clear actions here: browse homes, or start a WhatsApp chat (Reva's preferred lead). The image should show a feeling (warmth, family) rather than only architecture, which is what sets Reva apart from Isprava's resort-style imagery.</p>
     </div></div></div>
   </section>
 
@@ -27,6 +28,20 @@
         <p class="lead">Each property is designed as a single home, in context with its surroundings, site and climate. Then it is furnished, finished and cared for, for life.</p>
         <p style="margin-top:20px"><a class="link-arrow" href="about.html">Our story →</a></p>
       </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow">A home for every chapter</span>
+      <h2 style="max-width:720px;margin-bottom:40px">Whoever you're building a life for.</h2>
+      <div class="grid g4">
+        <a class="card" href="collection.html"><div class="ph r-1x1"><span>Family at home</span></div><div class="body"><h3>Growing families</h3><p class="tagline">Villas with room to gather, play and grow.</p></div></a>
+        <a class="card" href="collection.html"><div class="ph r-1x1"><span>City apartment</span></div><div class="body"><h3>City living</h3><p class="tagline">Furnished pads in the centre of Ahmedabad.</p></div></a>
+        <a class="card" href="project.html?id=anandam"><div class="ph r-1x1"><span>Calm interior</span></div><div class="body"><h3>Slow living for seniors</h3><p class="tagline">Easy, safe, beautiful homes for parents.</p></div></a>
+        <a class="card" href="collection.html"><div class="ph r-1x1"><span>Estate landscape</span></div><div class="body"><h3>Second homes and NRIs</h3><p class="tagline">Fully furnished and maintained while you're away.</p></div></a>
+      </div>
+      <p class="ux-note">The buyer is still open, so the home page welcomes every audience and routes each to the right homes. Once Reva knows who converts best, we can lead with that group.</p>
     </div>
   </section>
 
@@ -83,9 +98,13 @@
 
   <section>
     <div class="wrap">
-      <span class="eyebrow">Homeowners</span>
-      <p class="quote">"Placeholder testimonial. A short, specific line from a Reva homeowner about how the home feels to live in."</p>
-      <p class="quote-by">Homeowner name · Villa Palash</p>
+      <span class="eyebrow">Homeowners</span><br><span class="sample">Sample copy</span>
+      <h2 style="margin-bottom:40px">Lived in, and loved.</h2>
+      <div class="testis">
+        <div><blockquote>"We moved in with two suitcases. Everything else, down to the art on the walls, was already home."</blockquote><p class="quote-by">The Mehta family · Villa Palash</p></div>
+        <div><blockquote>"Buying from Dubai felt impossible until Reva. They sent site videos every week and handled every paper."</blockquote><p class="quote-by">Rohan and Aditi S. · Nilaya (NRI buyers)</p></div>
+        <div><blockquote>"My parents wanted calm, light and no stairs. Anandam gave them all three, and a garden to sit in."</blockquote><p class="quote-by">Kavita P. · Anandam</p></div>
+      </div>
       <p class="ux-note">Kasu and Isprava both lean heavily on testimonials. Reva has none today. Even 2 or 3 short quotes (or a short video) would add a lot of trust.</p>
     </div>
   </section>
@@ -93,9 +112,10 @@
   <section style="padding-top:0">
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">In the press</span><h2>As featured in</h2></div><a class="link-arrow" href="media.html">All media →</a></div>
+      <span class="sample">Sample copy</span>
       <div class="grid g4">
-        <div class="ph r-3x2"><span>Publication logo</span></div><div class="ph r-3x2"><span>Publication logo</span></div>
-        <div class="ph r-3x2"><span>Publication logo</span></div><div class="ph r-3x2"><span>Publication logo</span></div>
+        <div class="ph r-3x2"><span>Home &amp; Hearth Magazine</span></div><div class="ph r-3x2"><span>The Gujarat Design Review</span></div>
+        <div class="ph r-3x2"><span>Living Spaces India</span></div><div class="ph r-3x2"><span>Ahmedabad Times Property</span></div>
       </div>
     </div>
   </section>
@@ -103,8 +123,8 @@
   <section style="background:var(--ink);color:#fff">
     <div class="wrap split">
       <h2>See a Reva home before anyone else.</h2>
-      <div><p style="color:#cfcac2">Previews are private and by appointment. Tell us a little about what you're looking for and we'll call you within a day.</p>
-      <div class="btn-row"><a class="btn" style="background:#fff;color:var(--ink)" href="contact.html#visit">Book a private preview</a><a class="btn ghost" style="color:#fff;border-color:#fff" id="wa-cta" href="#">WhatsApp us</a></div></div>
+      <div><p style="color:#cfcac2">Previews are private and by appointment. Message us on WhatsApp and a real person from Reva will reply the same day. Prices are shared on request.</p>
+      <div class="btn-row"><a class="btn" style="background:#fff;color:var(--ink)" id="wa-cta" href="#">Chat on WhatsApp</a><a class="btn ghost" style="color:#fff;border-color:#fff" href="contact.html#visit">Book a private preview</a></div></div>
     </div>
   </section>
 </main>
@@ -112,5 +132,6 @@
 <script>
   document.getElementById("featured").innerHTML = REVA_PROJECTS.filter(function(p){return p.status!=="sold"}).slice(0,3).map(revaCard).join("");
   document.getElementById("wa-cta").href = REVA_WHATSAPP;
+  document.getElementById("wa-hero").href = REVA_WHATSAPP;
 </script>
 </body></html>

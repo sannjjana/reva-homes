@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/style.css"><script src="assets/projects.js"></script>
 <title>Contact · Reva Homes (wireframe)</title></head>
 <body data-page="contact">
@@ -10,8 +11,8 @@
   </div></section>
   <section style="padding-top:0"><div class="wrap">
     <div class="grid g3">
+      <a class="card" id="wa" href="#" style="background:var(--ink);color:#fff"><div class="body"><span class="type" style="color:#cfcac2">WhatsApp · recommended</span><h3>Message us</h3><p class="tagline" style="color:#cfcac2">Same-day reply. Ask for prices, plans or a visit.</p></div></a>
       <a class="card" href="tel:+910000000000"><div class="body"><span class="type">Call</span><h3>+91 00000 00000</h3><p class="tagline">Mon to Sat, 10am to 7pm</p></div></a>
-      <a class="card" id="wa" href="#"><div class="body"><span class="type">WhatsApp</span><h3>Message us</h3><p class="tagline">Fastest way to reach us</p></div></a>
       <a class="card" href="mailto:hello@revahomes.in"><div class="body"><span class="type">Email</span><h3>hello@revahomes.in</h3><p class="tagline">For detailed enquiries</p></div></a>
     </div>
     <p class="ux-note">Today the only way to get in touch is a long embedded form, with no phone, WhatsApp or email anywhere. In India WhatsApp is usually the preferred first contact, so it's offered everywhere.</p>
@@ -19,14 +20,14 @@
 
   <section id="visit" style="background:var(--paper)"><div class="wrap split" style="align-items:start">
     <div><span class="eyebrow">Book a private preview</span><h2>Tell us a little, and we'll take it from there.</h2>
-      <p style="color:var(--mid);margin-top:16px">Five short questions. No obligation.</p>
+      <p style="color:var(--mid);margin-top:16px">Five short questions. No obligation. Prefer to chat? <a href="#" id="wa2">Message us on WhatsApp</a>.</p>
       <p class="ux-note">Short form, only what sales needs for a first call. Pre-fills the home if the visitor came from a project page. Needs a form service (for example Tally or Formspree) or a CRM to send it to. To confirm with Reva.</p>
     </div>
     <form id="enq" onsubmit="event.preventDefault();this.innerHTML='<h3>Thank you.</h3><p style=&quot;color:var(--mid);margin-top:8px&quot;>We will call you within one working day. (Wireframe: nothing was sent.)</p>'">
       <div class="field"><label for="n">Name</label><input id="n" required></div>
       <div class="field"><label for="ph">Phone (WhatsApp preferred)</label><input id="ph" type="tel" required></div>
       <div class="field"><label for="h">Interested in</label><select id="h"><option value="">Not sure yet</option></select></div>
-      <div class="field"><label for="b">Budget</label><select id="b"><option>Prefer not to say</option><option>Range 1 (TBC)</option><option>Range 2 (TBC)</option><option>Range 3 (TBC)</option></select></div>
+      <div class="field"><label for="b">Budget (helps us suggest the right home)</label><select id="b"><option>Prefer not to say</option><option>Under ₹2 Cr</option><option>₹2 to 5 Cr</option><option>₹5 to 10 Cr</option><option>₹10 Cr and above</option></select></div>
       <div class="field"><label for="m">Anything we should know? (optional)</label><textarea id="m"></textarea></div>
       <button class="btn">Request a preview</button>
     </form>
@@ -34,12 +35,12 @@
 
   <section><div class="wrap split">
     <div class="ph r-16x9"><span>Map · Reva studio</span></div>
-    <div><span class="eyebrow">Visit the studio</span><h2>Reva Homes</h2><p style="color:var(--mid);margin-top:16px">Studio address line 1<br>Ahmedabad, Gujarat<br>By appointment</p><div class="btn-row"><a class="btn ghost" href="#">Get directions</a></div></div>
+    <div><span class="eyebrow">Visit the studio</span><h2>Reva Homes</h2><p style="color:var(--mid);margin-top:16px">Reva Studio, 5B Colab, Sindhu Bhavan Road (sample)<br>Ahmedabad, Gujarat<br>By appointment</p><div class="btn-row"><a class="btn ghost" href="#">Get directions</a></div></div>
   </div></section>
 </main>
 <script src="assets/site.js"></script>
 <script>
-  document.getElementById("wa").href=REVA_WHATSAPP;
+  document.getElementById("wa").href=REVA_WHATSAPP;document.getElementById("wa2").href=REVA_WHATSAPP;
   var sel=document.getElementById("h"), want=(location.search.match(/home=([a-z]+)/)||[])[1];
   REVA_PROJECTS.filter(function(p){return p.status!=="sold"}).forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.type+" "+p.name;if(p.id===want)o.selected=true;sel.appendChild(o)});
 </script>
